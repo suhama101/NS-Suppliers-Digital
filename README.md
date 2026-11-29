@@ -62,7 +62,7 @@ The `.blog.tsx` page extension enables the dynamic article route only when the c
 
 Maintain product categories in `src/content/products.ts` and contact details in `src/content/site.ts`. The Contact page and footer both read from that configuration.
 
-- The office address follows the letterhead transcription. The Contact page embeds a temporary Google Maps address search. See the [client approval checklist](docs/client-approval-checklist.md) for exact pin sign-off and contact form configuration.
+- The Contact page displays the client-corrected office address and provides Google Maps directions to Al-Behbood Plaza. See the [client approval checklist](docs/client-approval-checklist.md) for map and email checks.
 - The client confirmed `noshirwan900@gmail.com` in Step 22. The Contact page, footer and quick-contact widget all read the address from `businessContact.email`.
 - Update the approved HTTPS profiles in `socialPlatforms`. Social links open the official profiles directly, and the same URLs populate the Organization structured data. The existing `/social/<platform>` pages also link to the profiles and stay out of the sitemap with `noindex, follow`.
 
