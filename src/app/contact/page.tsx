@@ -2,9 +2,8 @@ import { ClipboardList, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
 import { company } from "@/content/company";
-import { businessContact, emailHref } from "@/content/site";
+import { businessContact, emailHref, enquiryEmailHref } from "@/content/site";
 import { makePageMetadata } from "@/lib/site-metadata";
-import { ContactForm } from "./contact-form";
 import styles from "./contact.module.css";
 
 export const metadata = makePageMetadata({
@@ -19,10 +18,8 @@ const inquiryDetails = [
   "Share the delivery destination and requested timeline.",
 ];
 
-const plazaMapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3316.9319927847564!2d72.7707618!3d33.7624232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfa6f0c3955555%3A0x6b47cada3d3d8161!2sAl%20Behbood%20Plaza!5e0!3m2!1sen!2s!4v1795295646123!5m2!1sen!2s";
-
 export default function ContactPage() {
-  const { officeAddress, officeMapsUrl, phones, email } = businessContact;
+  const { officeAddress, officeDirectionsUrl, officeMapEmbedUrl, phones, email } = businessContact;
   const primaryPhone = phones[0];
 
   return (
@@ -37,24 +34,35 @@ export default function ContactPage() {
       <div className={styles.contactSection}>
         <div className="site-container">
           <div className={styles.contactGrid}>
-            <ContactForm />
+            <section className={`${styles.card} ${styles.emailCard}`} aria-labelledby="get-in-touch-title">
+              <span className="icon-tile"><Mail size={22} aria-hidden="true" /></span>
+              <h2 className={styles.cardTitle} id="get-in-touch-title">Get in Touch</h2>
+              <p className={styles.emailDescription}>
+                Have a business enquiry or procurement requirement? Contact our team directly by email, and we will be happy to assist you.
+              </p>
+              <a className="site-button button-gold" href={enquiryEmailHref} aria-describedby="email-draft-note">
+                <Mail size={18} aria-hidden="true" /> Email Us
+              </a>
+              <p className={styles.emailNote} id="email-draft-note">Opens a draft in your email app.</p>
+              <a className={`text-link ${styles.contactAction}`} href={emailHref}>{email}</a>
+            </section>
             <section className={`${styles.card} ${styles.officeCard}`} id="office-location" aria-labelledby="office-title">
               <h2 className={styles.cardTitle} id="office-title">Office Location</h2>
               <address className={styles.address}>{officeAddress.join(" ")}</address>
               <iframe
                 className={styles.map}
-                src={plazaMapEmbedUrl}
+                src={officeMapEmbedUrl}
                 title="Google Maps showing Al Behbood Plaza in Wah Cantt"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="strict-origin-when-cross-origin"
               />
               <div className={styles.mapActions}>
-                <a className="site-button button-gold" href={officeMapsUrl} target="_blank" rel="noopener noreferrer">
-                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                <a className="site-button button-gold" href={officeDirectionsUrl} target="_blank" rel="noopener noreferrer">
+                  Get Directions<span className="sr-only"> to Al-Behbood Plaza in Google Maps (opens in a new tab)</span>
                 </a>
                 <p className={styles.mapNote}>
-                  Map shows Al Behbood Plaza. Please call to confirm the Office No. 28 entrance.
+                  The map shows Al-Behbood Plaza. The office is on the second floor.
                 </p>
               </div>
             </section>

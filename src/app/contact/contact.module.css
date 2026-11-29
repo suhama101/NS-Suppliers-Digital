@@ -95,7 +95,7 @@
   overflow-wrap: anywhere;
 }
 
-.mapNote, .formNote {
+.mapNote, .emailNote {
   color: var(--color-muted);
   font-size: .875rem;
   line-height: 1.45;
@@ -111,52 +111,32 @@
   background: #e1e8ef;
 }
 
-.mapActions, .formActions {
+.mapActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .45rem .75rem;
+  margin-top: .75rem;
 }
 
-.mapActions { margin-top: .75rem; }
 .mapActions .mapNote { flex: 1 1 12rem; }
-.formActions { margin-top: .15rem; }
 
-.fields {
-  display: grid;
-  gap: .65rem;
-  min-width: 0;
+.emailCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
 }
 
-.fields label {
-  display: grid;
-  gap: .25rem;
-  color: var(--color-navy);
-  font-size: .95rem;
-  font-weight: 650;
+.emailCard .cardTitle { margin-top: .75rem; }
+.emailCard :global(.site-button) { margin-top: 1.25rem; }
+.emailNote { margin-top: .5rem; }
+.emailDescription {
+  max-width: 42ch;
+  color: var(--color-muted);
+  line-height: 1.55;
 }
-
-.fields input, .fields textarea {
-  width: 100%;
-  padding: .45rem .65rem;
-  border: 1px solid #8295a8;
-  border-radius: .35rem;
-  background: #fff;
-  color: var(--color-ink);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.fields input:not([type="hidden"]) { min-height: 2.5rem; }
-.fields textarea { resize: vertical; }
-.fields :is(input, textarea):focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
-.fields :is(input, textarea):disabled { background: #f1f5f9; }
-.fields button:disabled { border-color: #cbd6e2; background: #e1e8ef; color: #455568; cursor: default; }
-.fields .optional { color: var(--color-muted); font-weight: 400; }
-.form > .formNote { margin-top: .65rem; }
-.formStatus:not(:empty) { margin-top: .75rem; color: var(--color-navy); }
-.formError { color: #98212a; }
 
 .secondary { padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
 .secondary h2 {
@@ -193,7 +173,7 @@
 }
 
 @media (width < 34rem) {
-  .formActions :global(.site-button) { width: 100%; }
+  .emailCard :global(.site-button) { width: 100%; }
 }
 
 @media (width >= 64rem) {
